@@ -1,5 +1,6 @@
 import { candidateProfile } from "@/data/profile"
 import Button from "@/Components/common/Button"
+import { CopyEmail } from "./CopyEmail"
 
 export function Hero() {
   return(
@@ -13,12 +14,13 @@ export function Hero() {
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Button href={`mailto:${candidateProfile.email}`}>Contact Email</Button>
+        <Button href={`mailto:${candidateProfile.email}`}>Contact by email</Button>
         <Button href={candidateProfile.github} target="_blank" rel="noopener noreferrer">Github</Button>
         <Button href={candidateProfile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</Button>
-        <Button href="#projects" >Projects</Button>
+        <Button href="#projects">View projects</Button>
+        <Button href={`${import.meta.env.BASE_URL}resume.pdf`}>Resume</Button>
       </div>
-
+      <CopyEmail/>
     </section>
   )
 }

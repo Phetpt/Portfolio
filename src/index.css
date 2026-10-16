@@ -5,13 +5,11 @@
   --ink: #18181a;
   --muted: #616367;
 }
-
 @theme inline {
   --color-page: var(--page);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
 }
-
 body {
   margin: 0;
   background: var(--page);
@@ -19,7 +17,7 @@ body {
   font-family: system-ui, sans-serif;
 }
 section[id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 10rem;
 }
 a,
 button {
@@ -28,4 +26,37 @@ button {
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-20%);
+  }
+}
+.marquee-track {
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}
+
+:root[data-theme='dark'] {
+  --page: #17191c;
+  --ink: #f4f5f7;
+  --muted: #adb1ba;
+  color-scheme: dark;
+}
+
+:root:not([data-theme='dark']) {
+  color-scheme: light;
 }
