@@ -4,6 +4,8 @@ export const caseStudy: CaseStudy[] = [
   {
     id: 'hr-management-platform',
     featured: true,
+    liveUrl: '',
+    githubUrl: '',
     title: 'HR Management Platform — Employee Administration & Records',
     subtitle: 'An internal HR management platform featuring reusable React components, role-based access control, efficient employee data management, and Thai-language search across employee records.',
     role: 'Frontend Developer Intern',
@@ -68,6 +70,8 @@ export const caseStudy: CaseStudy[] = [
   {
     id: 'learning-platform',
     featured: true,
+    liveUrl: '',
+    githubUrl: '',
     title: 'Learning Platform — Course Discovery & Learning Progress',
     subtitle:
       'A mobile learning platform featuring reusable React Native components, RESTful API integration, course enrollment, and lesson-level progress tracking, supported by a shared backend and web administration panel.',

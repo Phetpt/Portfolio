@@ -50,13 +50,18 @@ button {
   }
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --page: #17191c;
   --ink: #f4f5f7;
   --muted: #adb1ba;
   color-scheme: dark;
 }
 
-:root:not([data-theme='dark']) {
+:root:not([data-theme="dark"]) {
   color-scheme: light;
+  
+  /* ทำพื้นหลังด้านหลัง dialog ให้มืดลง เพื่อเน้นหน้าต่างที่เปิดอยู่ */
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
 }

@@ -1,8 +1,9 @@
 import type { CaseStudy } from "@/types/portfolio";
 import { Badge } from "@/Components/common/Badge";
 import { Card } from "@/Components/common/Card";
+import Button from "@/Components/common/Button";
 
-export function ProjectCard({project}: {project: CaseStudy}) {
+export function ProjectCard({project, onOpen}: {project: CaseStudy; onOpen: (id: string)=> void}) {
 
   return(
     <article>
@@ -23,6 +24,9 @@ export function ProjectCard({project}: {project: CaseStudy}) {
             </li>
           ))}
         </ul>
+        <Button className="mt-6" onClick={() => onOpen(project.id)}>
+          Detail {project.title}
+        </Button>
       </Card>
       
     </article>
