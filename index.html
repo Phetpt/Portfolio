@@ -10,23 +10,25 @@
       name="description"
       content="Explore Pongpat P.’s projects, technical skills, work experience, and architecture decisions."
     />
-    <!-- ตั้งโหมดสีก่อนแสดง body เพื่อลดการเห็นสีผิดโหมดตอนเริ่มโหลด -->
+    <meta name="theme-color" content="#000000" id="theme-color-meta" />
     <script>
       (() => {
-        let theme = "light";
-        // ลองทำงานที่อาจล้มเหลว โดยให้ catch รองรับเมื่อเกิดข้อผิดพลาด
+        let theme = window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
         try {
-          // อ่านโหมดสีที่เคยบันทึกไว้ ซึ่งอาจไม่มีค่าหรืออ่านไม่ได้
-          const saved = localStorage.getItem("portfolio-theme");
-          // ใช้ค่าที่อ่านมาเฉพาะเมื่อเป็นโหมดสีที่รองรับ
+          const saved =
+            localStorage.getItem("portfolio-theme") ??
+            localStorage.getItem("theme");
           if (saved === "light" || saved === "dark") theme = saved;
-        } catch {
-          // ถ้าอ่าน storage ไม่ได้ ให้ใช้โหมดเริ่มต้นต่อไป
-        }
-        // ตั้ง data-theme บน html เพื่อให้ CSS เลือกชุดสี
+        } catch {}
         document.documentElement.dataset.theme = theme;
+        document
+          .getElementById("theme-color-meta")
+          ?.setAttribute("content", theme === "light" ? "#f9fafc" : "#000000");
       })();
     </script>
+    
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <!-- Google Fonts Preconnect & Stylesheets (Archivo, JetBrains Mono, Playfair Display) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

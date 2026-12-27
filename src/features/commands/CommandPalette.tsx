@@ -1,6 +1,7 @@
+import { Search } from "lucide-react";
 import type { KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
-import Button from "@/Components/common/Button";
+import { Button } from "@/Components/common/Button";
 import { Modal } from "@/Components/common/Modal";
 import { navigation } from "@/data/navigation";
 import { useTheme } from "@/context/ThemeContext";
@@ -98,15 +99,22 @@ export function CommandPalette() {
   }
   return (
     <>
-      <Button
+      <button
+        type="button"
         onClick={() => {
           setQuery("");
           setActive(0);
           setOpen(true);
         }}
+        className="flex items-center gap-1.5 sm:gap-2 bg-surface border border-line hover:border-cream/40 text-ink-2 hover:text-ink px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer"
+        aria-label="Open Command Search (Cmd+K)"
       >
-        Search commands (Ctrl/⌘ K)
-      </Button>
+        <Search size={14} />
+        <span className="hidden sm:inline">Search</span>
+        <kbd className="hidden sm:inline-block font-mono text-[10px] bg-surface-2 text-ink-3 px-1.5 py-0.5 rounded border border-line">
+          ⌘K
+        </kbd>
+      </button>
 
       {open && (
         <Modal title="Commands" onClose={() => setOpen(false)}>
