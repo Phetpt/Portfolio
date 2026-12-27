@@ -30,7 +30,7 @@ export function CopyEmail() {
       if (!mounted.current) return;
 
       setMessage(
-        `Could not copy. Please copy manually: ${candidateProfile.email}`
+        `Could not copy. Please copy manually: ${candidateProfile.email}`,
       );
     }
 

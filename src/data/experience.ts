@@ -1,5 +1,4 @@
-import type { ExperienceItem } from "@/types/portfolio"
-
+import type { ExperienceItem } from "@/types/portfolio";
 
 export const experienceData: ExperienceItem[] = [
   {
@@ -22,7 +21,7 @@ export const experienceData: ExperienceItem[] = [
 
       "Engineered search, filtering, sorting, and pagination with URL-synchronized state, allowing users to bookmark and share specific administrative views.",
 
-      "Designed cross-section employee record search with Thai text normalization and deep-linking to matching fields, improving data discoverability for Thai-language records."
+      "Designed cross-section employee record search with Thai text normalization and deep-linking to matching fields, improving data discoverability for Thai-language records.",
     ],
     technologies: [
       "React",
@@ -32,8 +31,8 @@ export const experienceData: ExperienceItem[] = [
       "Zod",
       "JWT",
       "RBAC",
-      "Mock Service Worker"
-    ]
+      "Mock Service Worker",
+    ],
   },
   {
     id: "edu-1",
@@ -48,15 +47,15 @@ export const experienceData: ExperienceItem[] = [
 
       "Exploring software evolution and maintenance strategies to support sustainable application development.",
 
-      "Strengthening knowledge of software engineering methodologies, architectural thinking, and systematic problem-solving."
+      "Strengthening knowledge of software engineering methodologies, architectural thinking, and systematic problem-solving.",
     ],
     technologies: [
       "Software Engineering",
       "Software Design",
       "Software Development",
       "Software Evolution",
-      "Software Maintenance"
-    ]
+      "Software Maintenance",
+    ],
   },
   {
     id: "exp-2",
@@ -72,15 +71,15 @@ export const experienceData: ExperienceItem[] = [
 
       "Designed a monitoring plan to determine the number and optimal placement of sensors for measuring regional carbon levels.",
 
-      "Conducted on-site assessments of factory operations to identify process inefficiencies and waste sources, and developed emission reduction strategies to lower the project's environmental carbon impact."
+      "Conducted on-site assessments of factory operations to identify process inefficiencies and waste sources, and developed emission reduction strategies to lower the project's environmental carbon impact.",
     ],
     technologies: [
       "Data Analysis",
       "Technical Research",
       "Technical Documentation",
       "Environmental Data",
-      "Process Analysis"
-    ]
+      "Process Analysis",
+    ],
   },
   {
     id: "edu-2",
@@ -95,7 +94,7 @@ export const experienceData: ExperienceItem[] = [
 
       "Developed foundational programming and computational problem-solving skills through computer applications and programming coursework.",
 
-      "Participated in organizing university orientation activities, collaborating with student teams on planning and coordination."
+      "Participated in organizing university orientation activities, collaborating with student teams on planning and coordination.",
     ],
     technologies: [
       "Industrial Engineering",
@@ -103,7 +102,7 @@ export const experienceData: ExperienceItem[] = [
       "Operations Research",
       "Simulation",
       "Applied Mathematics",
-      "Programming Fundamentals"
-    ]
-  }
+      "Programming Fundamentals",
+    ],
+  },
 ];

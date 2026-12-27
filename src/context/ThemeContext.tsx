@@ -1,11 +1,12 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
-import { readTheme, saveTheme } from '@/utils/theme';
-import type { Theme } from '@/utils/theme';
+import { createContext, useContext, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { readTheme, saveTheme } from "@/utils/theme";
+import type { Theme } from "@/utils/theme";
 
 const ThemeContext = createContext<{
-  theme: Theme; 
-  toggleTheme: () => void } | null>(null)
+  theme: Theme;
+  toggleTheme: () => void;
+} | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState(readTheme);
@@ -19,7 +20,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     <ThemeContext.Provider
       value={{
         theme,
-        toggleTheme: () => setTheme(current => current === 'dark' ? 'light' : 'dark'),}}>
+        toggleTheme: () =>
+          setTheme((current) => (current === "dark" ? "light" : "dark")),
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );
@@ -29,6 +33,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 // eslint-disable-next-line react-refresh/only-export-components
 export function useTheme() {
   const value = useContext(ThemeContext);
-  if (!value) throw new Error('useTheme requires ThemeProvider');
+  if (!value) throw new Error("useTheme requires ThemeProvider");
   return value;
 }

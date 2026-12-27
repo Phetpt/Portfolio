@@ -1,6 +1,5 @@
 import type { ImpactMetric } from "@/types/portfolio";
 
-
 export const impactMetrics: ImpactMetric[] = [
   {
     id: "architecture",
@@ -37,6 +36,5 @@ export const impactMetrics: ImpactMetric[] = [
       "Developed an internal employee management platform used by 25+ organizational users, supporting centralized employee records and administrative workflows.",
     change: "25+ Internal Users",
     icon: "Users",
-}
+  },
 ];
-

@@ -8,17 +8,15 @@ import { ADRViewer } from "@/features/adrs/ADRViewer";
 
 export function HomePage() {
   return (
-    <main  
-      id="main-content"
-      tabIndex={-1}
-      className="min-h-screen bg-page text-ink">
-      <Hero/>
-      <Marquee/>
-      <About/>
-      <Projects/>
-      <TechStack/>
-      <Experience/>
-      <ADRViewer/>
+    <main id="main-content" tabIndex={-1} className="flex-1 relative">
+      <div className="grain" aria-hidden="true" />
+      <Hero />
+      <Marquee />
+      <About />
+      <Projects />
+      <TechStack />
+      <Experience />
+      <ADRViewer />
     </main>
   );
 }

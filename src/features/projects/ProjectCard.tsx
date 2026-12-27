@@ -3,9 +3,14 @@ import { Badge } from "@/Components/common/Badge";
 import { Card } from "@/Components/common/Card";
 import Button from "@/Components/common/Button";
 
-export function ProjectCard({project, onOpen}: {project: CaseStudy; onOpen: (id: string)=> void}) {
-
-  return(
+export function ProjectCard({
+  project,
+  onOpen,
+}: {
+  project: CaseStudy;
+  onOpen: (id: string) => void;
+}) {
+  return (
     <article>
       <Card>
         <h3 className="text-xl font-semibold">{project.title}</h3>
@@ -18,7 +23,7 @@ export function ProjectCard({project, onOpen}: {project: CaseStudy; onOpen: (id:
         <p className="mt-4 leading-7 text-muted">{project.summary}</p>
 
         <ul className="mt-4 flex flex-wrap gap-2">
-          {project.tags.map( (tag) => (
+          {project.tags.map((tag) => (
             <li key={tag}>
               <Badge>{tag}</Badge>
             </li>
@@ -28,8 +33,6 @@ export function ProjectCard({project, onOpen}: {project: CaseStudy; onOpen: (id:
           Detail {project.title}
         </Button>
       </Card>
-      
     </article>
-  )
-  
+  );
 }

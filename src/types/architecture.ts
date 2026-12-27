@@ -1,4 +1,5 @@
-export type ArchitectureLayer = 'edge' | 'gateway' | 'compute' | 'messaging' | 'storage';
+export type ArchitectureLayer =
+  "edge" | "gateway" | "compute" | "messaging" | "storage";
 
 export interface ArchitectureNode {
   id: string;

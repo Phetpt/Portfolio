@@ -1,23 +1,45 @@
 <!doctype html>
+<!-- ระบุภาษาหลักของเอกสารให้เบราว์เซอร์และโปรแกรมอ่านหน้าจอ -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- ใช้ความกว้างของอุปกรณ์เป็นขนาดหน้า เพื่อรองรับหน้าจอมือถือ -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio Build</title>
+    <title>Pongpat P. — Portfolio</title>
+    <meta
+      name="description"
+      content="Explore Pongpat P.’s projects, technical skills, work experience, and architecture decisions."
+    />
+    <!-- ตั้งโหมดสีก่อนแสดง body เพื่อลดการเห็นสีผิดโหมดตอนเริ่มโหลด -->
     <script>
-      let theme = 'light'
-      try {
-        const saved = localStorage.getItem('portfolio-theme');
-        if (saved === 'light' || saved === 'dark') theme = saved;
-      } catch {
-        //can't read, use default 
-      }
-      document.documentElement.dataset.theme = theme;
+      (() => {
+        let theme = "light";
+        // ลองทำงานที่อาจล้มเหลว โดยให้ catch รองรับเมื่อเกิดข้อผิดพลาด
+        try {
+          // อ่านโหมดสีที่เคยบันทึกไว้ ซึ่งอาจไม่มีค่าหรืออ่านไม่ได้
+          const saved = localStorage.getItem("portfolio-theme");
+          // ใช้ค่าที่อ่านมาเฉพาะเมื่อเป็นโหมดสีที่รองรับ
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch {
+          // ถ้าอ่าน storage ไม่ได้ ให้ใช้โหมดเริ่มต้นต่อไป
+        }
+        // ตั้ง data-theme บน html เพื่อให้ CSS เลือกชุดสี
+        document.documentElement.dataset.theme = theme;
+      })();
     </script>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <!-- Google Fonts Preconnect & Stylesheets (Archivo, JetBrains Mono, Playfair Display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
+    <!-- เตรียมจุดให้ React นำ Component มาแสดง -->
     <div id="root"></div>
+    <!-- โหลดไฟล์เริ่มต้นของแอปในรูปแบบ JavaScript module -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

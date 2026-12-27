@@ -1,4 +1,11 @@
-export type MetricIconType = 'Activity' | 'Zap' | 'ShieldCheck' | 'TrendingUp' | 'Network' | 'Users' | 'Layers' ;
+export type MetricIconType =
+  | "Activity"
+  | "Zap"
+  | "ShieldCheck"
+  | "TrendingUp"
+  | "Network"
+  | "Users"
+  | "Layers";
 
 export interface ImpactMetric {
   id: string;
@@ -31,7 +38,7 @@ export interface CaseStudy {
 
 export interface ADR {
   id: string;
-  projectId: string,
+  projectId: string;
   title: string;
   context: string;
   decision: string;
@@ -58,7 +65,7 @@ export interface SkillCategory {
   skills: string[];
 }
 
-export type CustomIconType = 'solidity' | 'nextjs' | 'prisma' | 'vercel';
+export type CustomIconType = "solidity" | "nextjs" | "prisma" | "vercel";
 
 export interface TechSkill {
   iconType?: CustomIconType;
