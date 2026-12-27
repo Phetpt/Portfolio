@@ -58,7 +58,10 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export type CustomIconType = 'solidity' | 'nextjs' | 'prisma' | 'vercel';
+
 export interface TechSkill {
+  iconType?: CustomIconType;
   name: string;
   icon?: string;
 }

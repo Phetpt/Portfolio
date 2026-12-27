@@ -2,6 +2,9 @@ import { Hero } from "@/features/hero/Hero";
 import About from "@/features/about/About";
 import { Projects } from "@/features/projects/Projects";
 import { Marquee } from "@/features/hero/Marquee";
+import { TechStack } from "@/features/tech/TechStack";
+import { Experience } from "@/features/experience/Experience";
+import { ADRViewer } from "@/features/adrs/ADRViewer";
 
 export function HomePage() {
   return (
@@ -13,6 +16,9 @@ export function HomePage() {
       <Marquee/>
       <About/>
       <Projects/>
+      <TechStack/>
+      <Experience/>
+      <ADRViewer/>
     </main>
   );
 }

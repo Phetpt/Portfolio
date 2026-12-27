@@ -56,7 +56,7 @@ export const caseStudy: CaseStudy[] = [
   ],
   
   keyOutcomes: [
-    'Established a foundation for replacing third-party HR software for 25+ internal users, with the potential to avoid ฿15,000+ in estimated annual subscription costs.',
+    'Established a foundation for replacing third-party HR software for 25+ internal users, with the potential to avoid THB 15,000+ in estimated annual subscription costs.',
 
     'Consolidated fragmented HR workflows into a centralized platform spanning 7 employee record sections, supporting the transition from manual administration to standardized digital processes.',
 

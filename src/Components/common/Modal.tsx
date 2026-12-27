@@ -27,7 +27,7 @@ export function Modal({ title, onClose, children, }: {
             onClose();
         }} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-lg border border-muted bg-page p-6 text-ink">
       <Button data-initial-focus onClick={onClose}>
-        ปิด
+        Close
       </Button>
       <h2 id={titleId} className="my-6 text-2xl font-bold">
         {title}

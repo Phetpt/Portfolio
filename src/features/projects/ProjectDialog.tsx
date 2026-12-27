@@ -10,7 +10,7 @@ export function ProjectDialog({ project, onClose, }: {
 }) {
     return (<Modal title={project.title} onClose={onClose}>
       
-      <Suspense fallback={<p role="status">กำลังโหลดรายละเอียด…</p>}>
+      <Suspense fallback={<p role="status">Loading project details…</p>}>
         <ProjectDetail project={project}/>
       </Suspense>
     </Modal>);
