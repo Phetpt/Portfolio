@@ -1,118 +1,90 @@
-import React from "react";
+import { TechTag } from "@/components/common/TechTag";
 import {
-  ArrowUpRight,
-  CheckCircle2,
-  ExternalLink,
-  Sparkles,
+  ArrowRight,
+  CalendarDays,
+  ShieldCheck,
+  TicketCheck,
+  ClipboardList,
 } from "lucide-react";
-import type { CaseStudy } from "@/types/portfolio";
-import { Card } from "@/Components/common/Card";
-import { Button } from "@/Components/common/Button";
-import { Badge } from "@/Components/common/Badge";
+import { Card } from "@/components/common/Card";
 import { cn } from "@/utils/cn";
-interface ProjectCardProps {
-  project: CaseStudy;
-  onOpen: (id: string) => void;
-}
-export const ProjectCard: React.FC<ProjectCardProps> = ({
-  project: caseStudy,
-  onOpen,
-}) => {
+import type { Project } from "@/types/portfolio";
+
+import { ProjectLinks } from "./ProjectLinks";
+import { projectUrl } from "@/utils/projectUrl";
+
+const highlightIcons = {
+  calendar: CalendarDays,
+  permissions: ShieldCheck,
+  ticket: TicketCheck,
+  bookings: ClipboardList,
+};
+
+export function ProjectCard({ project }: { project: Project }) {
   return (
     <Card
       className={cn(
-        "p-6 sm:p-8 flex flex-col justify-between gap-6 bg-surface border-line transition-all duration-300",
-        caseStudy.featured &&
-          "lg:col-span-2 border-cream/40 bg-surface/90 shadow-xl shadow-cream/5",
+        "group/project flex min-w-0 flex-col gap-4 bg-surface/50 p-4 sm:p-5 duration-300 ease-out motion-reduce:transition-none",
+        "hover:border-cream/50 hover:bg-surface hover:shadow-[0_8px_32px_-6px] hover:shadow-cream/10 motion-safe:hover:-translate-y-1",
+        "focus-within:border-cream/50 focus-within:bg-surface focus-within:shadow-[0_8px_32px_-6px] focus-within:shadow-cream/10 motion-safe:focus-within:-translate-y-1",
+        project.featured && "md:col-span-2",
       )}
     >
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-2">
-          {caseStudy.featured && (
-            <Badge variant="cream" dot pulse icon={<Sparkles size={12} />}>
-              Featured Project
-            </Badge>
-          )}
-          <Badge variant="cream">{caseStudy.role}</Badge>
-          <Badge variant="subtle">{caseStudy.scale}</Badge>
-          <Badge variant="outline">{caseStudy.period}</Badge>
-        </div>
-
-        <div>
-          <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-1.5">
-            {caseStudy.title}
+      <div>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-xl font-bold text-ink tracking-tight transition-colors duration-300 group-hover/project:text-cream group-focus-within/project:text-cream">
+            {project.title}
           </h3>
-          <p className="text-sm font-medium text-cream">{caseStudy.subtitle}</p>
+          <ProjectLinks compact project={project} />
         </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {caseStudy.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-[11px] font-mono text-ink-2 bg-surface-2 border border-line px-2 py-0.5 rounded"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <p className="text-sm text-ink-2 leading-relaxed">
-          {caseStudy.summary}
+        <p className="mt-2 text-sm leading-relaxed text-ink-2">
+          {project.summary}
         </p>
-
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
-          <Button
-            variant={caseStudy.featured ? "primary" : "outline"}
-            size="sm"
-            onClick={() => onOpen(caseStudy.id)}
-            icon={<ArrowUpRight size={14} className="order-last" />}
-            aria-label={`Read Case Study for ${caseStudy.title}`}
-          >
-            Read Case Study
-          </Button>
-
-          {caseStudy.liveUrl && (
-            <Button
-              href={caseStudy.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              size="sm"
-              icon={<ExternalLink size={13} className="order-last" />}
-            >
-              Visit Live App
-            </Button>
-          )}
-        </div>
       </div>
-
-      <div className="flex flex-col gap-3 pt-6 border-t border-line">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          {caseStudy.impactStats.map((stat, idx) => (
-            <div
-              key={idx}
-              className="bg-surface-2 border border-line rounded-lg p-2.5 text-center"
-            >
-              <div className="text-base sm:text-lg font-bold font-mono text-cream">
-                {stat.value}
-              </div>
-              <div className="text-[10px] sm:text-[11px] text-ink-3 font-medium break-words">
-                {stat.label}
-              </div>
-            </div>
+      {!!project.highlights?.length && (
+        <ul className="grid sm:grid-cols-2 gap-3">
+          {project.highlights.map(({ icon, title, detail }) => {
+            const Icon = highlightIcons[icon];
+            return (
+              <li
+                key={title}
+                className="flex items-start gap-2.5 rounded-lg border border-line bg-surface-2/40 p-3"
+              >
+                <span className="rounded-lg bg-cream/10 p-1.5 text-cream">
+                  <Icon size={16} aria-hidden="true" />
+                </span>
+                <div>
+                  <h4 className="text-sm font-semibold text-ink">{title}</h4>
+                  <p className="mt-0.5 text-[13px] text-ink-2 leading-5">
+                    {detail}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <div className="space-y-2">
+        <ul aria-label="Tech stack" className="flex flex-wrap gap-2">
+          {project.tags.map((name) => (
+            <TechTag name={name} key={name} />
           ))}
-        </div>
-
-        <div className="bg-surface-2 border border-line rounded-xl p-3.5 flex items-start gap-2.5">
-          <CheckCircle2 size={16} className="text-cream shrink-0 mt-0.5" />
-          <div className="text-xs text-ink-2 leading-relaxed">
-            <span className="font-semibold text-cream font-mono uppercase text-[10px] block mb-0.5">
-              Top Architectural Highlight
-            </span>
-            {caseStudy.architectureDetails[0]}
-          </div>
+        </ul>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a
+            href={projectUrl(project.id)}
+            className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-cream cursor-pointer after:absolute after:inset-0 after:rounded-xl focus-visible:underline underline-offset-4"
+            aria-label={`View details for ${project.title}`}
+          >
+            View Details
+            <ArrowRight
+              className="motion-safe:transition-transform duration-300 motion-safe:group-hover/project:translate-x-1 motion-safe:group-focus-within/project:translate-x-1"
+              size={16}
+              aria-hidden="true"
+            />
+          </a>
         </div>
       </div>
     </Card>
   );
-};
+}

@@ -1,50 +1,29 @@
-export type MetricIconType =
-  | "Activity"
-  | "Zap"
-  | "ShieldCheck"
-  | "TrendingUp"
-  | "Network"
-  | "Users"
-  | "Layers";
-
-export interface ImpactMetric {
-  id: string;
-  label: string;
-  value: string;
-  subtext: string;
-  change?: string;
-  icon: MetricIconType;
-}
-
-export interface CaseStudy {
-  id: string;
+interface ProjectHighlight {
+  icon: "calendar" | "permissions" | "ticket" | "bookings";
   title: string;
-  subtitle: string;
-  role: string;
-  period: string;
-  scale: string;
-  summary: string;
-  tags: string[];
-  impactStats: { label: string; value: string }[];
-  problem: string;
-  architectureDetails: string[];
-  tradeoffs: { choice: string; why: string; alternativeRejected: string }[];
-  keyOutcomes: string[];
-
-  liveUrl?: string;
-  githubUrl?: string;
-  featured?: boolean;
+  detail: string;
 }
 
-export interface ADR {
+export interface Project {
+  featured?: boolean;
+  highlights?: ProjectHighlight[];
   id: string;
-  projectId: string;
   title: string;
   context: string;
-  decision: string;
-  consequencesPositive: string[];
-  consequencesNegative: string[];
-  alternativesConsidered: string[];
+  role: string;
+  period?: string;
+  summary: string;
+  tags: string[];
+  contribution: string;
+  overview: string;
+  features: { title: string; detail: string }[];
+  stack: { layer: string; technology: string }[];
+  decisions?: { title: string; detail: string }[];
+  flow?: { title: string; steps: string[] };
+  architecture?: { title: string; detail: string }[];
+  screenshots?: { src: string; alt: string; caption: string }[];
+  liveUrl?: string;
+  githubUrl?: string;
 }
 
 export interface ExperienceItem {
@@ -59,16 +38,7 @@ export interface ExperienceItem {
   technologies: string[];
 }
 
-export interface SkillCategory {
-  category: string;
-  description: string;
-  skills: string[];
-}
-
-export type CustomIconType = "solidity" | "nextjs" | "prisma" | "vercel";
-
 export interface TechSkill {
-  iconType?: CustomIconType;
   name: string;
   icon?: string;
 }
@@ -89,6 +59,5 @@ export interface CandidateProfile {
   location: string;
   bio: string;
   targetRoles: string[];
-  targetCompanies: string[];
   specializations: string[];
 }

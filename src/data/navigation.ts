@@ -6,5 +6,5 @@ export const navigation = [
   { id: "projects", label: "Projects", enabled: features.projects },
   { id: "skills", label: "Skills", enabled: features.techStack },
   { id: "experience", label: "Experience", enabled: features.experience },
-  { id: "adrs", label: "ADRs", enabled: features.architectureDecisionRecords },
+  { id: "contact", label: "Contact", enabled: features.contact },
 ].filter((item) => item.enabled);

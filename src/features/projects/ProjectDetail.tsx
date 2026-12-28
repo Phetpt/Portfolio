@@ -1,133 +1,186 @@
-import {
-  CheckCircle,
-  Layers,
-  Scale,
-  AlertOctagon,
-  TrendingUp,
-  ExternalLink,
-} from "lucide-react";
-import type { CaseStudy } from "@/types/portfolio";
-import { Badge } from "@/Components/common/Badge";
-import { Button } from "@/Components/common/Button";
-export function ProjectDetail({ project: caseStudy }: { project: CaseStudy }) {
+import { ProjectGallery } from "./ProjectGallery";
+import { ArrowRight, ArrowLeft } from "lucide-react";
+import type { Project } from "@/types/portfolio";
+import { ProjectLinks } from "./ProjectLinks";
+import { projects } from "@/data/projects";
+import { homeLink, projectUrl } from "@/utils/projectUrl";
+
+const heading = "text-2xl font-bold tracking-tight text-ink mb-4";
+const link =
+  "inline-flex gap-2 items-center py-2 text-sm font-medium text-cream hover:underline underline-offset-4";
+function BackLink() {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 pr-10">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Badge variant="cream">{caseStudy.role}</Badge>
-          <Badge variant="subtle">{caseStudy.scale}</Badge>
-          <Badge variant="outline">{caseStudy.period}</Badge>
-        </div>
-
-        {caseStudy.liveUrl && (
-          <Button
-            href={caseStudy.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="primary"
-            size="sm"
-            icon={<ExternalLink size={13} className="order-last" />}
-          >
-            Open Live Product
-          </Button>
-        )}
-      </div>
-
-      <div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mb-2">
-          {caseStudy.title}
-        </h2>
-        <p className="text-ink-2 text-base sm:text-lg">{caseStudy.subtitle}</p>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-y border-line">
-        {caseStudy.impactStats.map((stat, idx) => (
-          <div
-            key={idx}
-            className="bg-surface-2 border border-line rounded-xl p-3.5 text-center"
-          >
-            <div className="text-xl sm:text-2xl font-bold font-mono text-cream mb-1">
-              {stat.value}
-            </div>
-            <div className="text-xs text-ink-3 font-medium">{stat.label}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-amber-500">
-          <AlertOctagon size={16} />
-          <span>The Challenge &amp; Architectural Bottlenecks</span>
-        </div>
-        <p className="text-sm text-ink-2 leading-relaxed bg-surface-2 border border-line p-4 rounded-xl">
-          {caseStudy.problem}
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-cream">
-          <Layers size={16} />
-          <span>System Architecture &amp; Implementation</span>
-        </div>
-        <ul className="space-y-2.5">
-          {caseStudy.architectureDetails.map((detail, idx) => (
-            <li key={idx} className="flex items-start gap-3 text-sm text-ink-2">
-              <CheckCircle size={16} className="text-cream shrink-0 mt-0.5" />
-              <span>{detail}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-cream">
-          <Scale size={16} />
-          <span>Architectural Trade-offs &amp; Decisions</span>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {caseStudy.tradeoffs.map((t, idx) => (
-            <div
-              key={idx}
-              className="bg-surface-2 border border-line rounded-xl p-4 flex flex-col justify-between"
-            >
-              <div>
-                <div className="font-bold text-sm text-cream mb-1.5">
-                  {t.choice}
-                </div>
-                <div className="text-xs text-ink-2 mb-2 leading-relaxed">
-                  <span className="text-ink-3 font-medium">Why chosen: </span>
-                  {t.why}
-                </div>
-              </div>
-              <div className="text-xs text-ink-2 bg-rose-500/10 border border-rose-500/20 p-2.5 rounded-lg leading-relaxed">
-                <span className="text-rose-400 font-semibold">
-                  Rejected alternative:{" "}
-                </span>
-                {t.alternativeRejected}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-cream">
-          <TrendingUp size={16} />
-          <span>Key Engineering Outcomes</span>
-        </div>
-        <ul className="space-y-2">
-          {caseStudy.keyOutcomes.map((outcome, idx) => (
-            <li
-              key={idx}
-              className="flex items-start gap-2.5 text-sm text-ink-2"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-cream mt-2 shrink-0" />
-              <span>{outcome}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <a href={homeLink("projects")} className={link}>
+      <ArrowLeft size={16} aria-hidden="true" />
+      Back to Projects
+    </a>
   );
 }
-export default ProjectDetail;
+
+export default function ProjectDetail({ project }: { project: Project }) {
+  return (
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="w-full max-w-4xl mx-auto px-5 sm:px-8 pt-28 sm:pt-36 pb-16 text-ink-2 leading-relaxed"
+    >
+      <BackLink />
+      <article className="mt-7 space-y-10 sm:space-y-12">
+        <header>
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink text-balance">
+            {project.title}
+          </h1>
+          <p className="mt-4 font-mono text-xs sm:text-sm text-cream">
+            {[project.role, project.context, project.period]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          <p className="mt-5 text-lg leading-relaxed">{project.summary}</p>
+          <ProjectLinks project={project} />
+        </header>
+        {!!project.screenshots?.length && (
+          <ProjectGallery images={project.screenshots} />
+        )}
+        <section className="border-t border-line pt-9">
+          <h2 className={heading}>Overview</h2>
+          <p>{project.overview}</p>
+        </section>
+        <section>
+          <h2 className={heading}>My Contributions</h2>
+          <p>{project.contribution}</p>
+        </section>
+        <section>
+          <h2 className={heading}>Key Features</h2>
+          <ul className="space-y-3 list-disc marker:text-cream pl-5">
+            {project.features.map((item) => (
+              <li key={item.title}>
+                <strong className="font-semibold text-ink">{item.title}</strong>{" "}
+                — {item.detail}
+              </li>
+            ))}
+          </ul>
+        </section>
+        {project.flow && (
+          <section>
+            <h2 className={heading}>User Flow · {project.flow.title}</h2>
+            <ol className="grid md:grid-flow-col md:auto-cols-fr gap-3 text-sm">
+              {project.flow.steps.map((step, i) => (
+                <li
+                  key={step}
+                  className="border-l-2 md:border-l-0 md:border-t-2 border-cream/40 pl-3 md:pl-0 md:pt-2 flex md:flex-col gap-2"
+                >
+                  <span className="font-mono text-cream text-xs leading-6">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-medium text-ink">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {!!project.architecture?.length && (
+          <section>
+            <h2 className={heading}>System Architecture</h2>
+            <ol className="grid md:grid-cols-3 gap-7">
+              {project.architecture.map((layer, i, layers) => (
+                <li key={layer.title} className="relative flex flex-col">
+                  <div className="rounded-lg border border-line bg-surface p-4 text-sm flex-1">
+                    <h3 className="text-cream font-semibold mb-1">
+                      {layer.title}
+                    </h3>
+                    <p>{layer.detail}</p>
+                  </div>
+                  {i + 1 < layers.length && (
+                    <ArrowRight
+                      aria-hidden="true"
+                      size={16}
+                      className="absolute top-full mt-1.5 left-1/2 -translate-x-1/2 rotate-90 md:mt-0 md:top-1/2 md:-translate-y-1/2 md:left-full md:ml-1.5 md:translate-x-0 md:rotate-0 text-cream"
+                    />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {!!project.decisions?.length && (
+          <section className="border-t border-line pt-6">
+            <h2 className={heading}>Technical Decisions</h2>
+            <div className="space-y-4">
+              {project.decisions.map((item) => (
+                <div key={item.title}>
+                  <h3 className="font-semibold text-ink mb-1">{item.title}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+        <section>
+          <h2 className={heading} id="stack">
+            Tech Stack
+          </h2>
+          <table
+            aria-labelledby="stack"
+            className="text-left w-full text-sm sm:text-base"
+          >
+            <thead className="text-ink">
+              <tr>
+                <th scope="col" className="py-3 pr-3">
+                  Layer
+                </th>
+                <th scope="col">Technology</th>
+              </tr>
+            </thead>
+            <tbody>
+              {project.stack.map((row) => (
+                <tr key={row.layer} className="border-t border-line">
+                  <th scope="row" className="py-3 pr-3 font-medium align-top">
+                    {row.layer}
+                  </th>
+                  <td className="py-3">{row.technology}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      </article>
+      <ProjectNavigation project={project} />
+    </main>
+  );
+}
+
+function ProjectNavigation({ project }: { project: Project }) {
+  const index = projects.findIndex((item) => item.id === project.id);
+  const previous = projects[index - 1];
+  const next = projects[index + 1];
+  return (
+    <nav
+      aria-label="Project navigation"
+      className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6"
+    >
+      <BackLink />
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        {previous && (
+          <a
+            href={projectUrl(previous.id)}
+            className={link}
+            aria-label={`Previous Project — ${previous.title}`}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            Previous Project
+          </a>
+        )}
+        {next && (
+          <a
+            href={projectUrl(next.id)}
+            className={link}
+            aria-label={`Next Project — ${next.title}`}
+          >
+            Next Project
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </nav>
+  );
+}

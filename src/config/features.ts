@@ -1,12 +1,11 @@
 export const features = {
   hero: true,
-  marquee: false,
   about: true,
-  engineeringImpact: false,
   projects: true,
   techStack: true,
   experience: true,
-  architectureDecisionRecords: false,
+  resumeDownload: false,
   commandPalette: true,
+  contact: true,
   footer: true,
 } as const;

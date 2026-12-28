@@ -1,30 +1,44 @@
+import { Container } from "@/components/common/Container";
 import { Layers } from "lucide-react";
-import { caseStudy } from "@/data/projects";
+import { projects } from "@/data/projects";
+import { ComingSoonCard } from "./ComingSoonCard";
+import { getMissingColumns } from "./projectGrid";
 import { ProjectCard } from "./ProjectCard";
-import { SectionHeader } from "@/Components/common/SectionHeader";
-import { useProjects } from "@/hooks/useProjects";
+import { SectionHeader } from "@/components/common/SectionHeader";
+
+const comingSoon = [
+  "A new project will be featured here soon.",
+  "More projects and technical work will be shared here.",
+];
+
 export function Projects() {
-  const { openProject } = useProjects();
+  const tablet = getMissingColumns(projects, 2);
+  const desktop = getMissingColumns(projects, 3);
   return (
-    <section id="projects" className="py-16 md:py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="section-spacing relative">
+      <Container>
         <SectionHeader
-          tag="Selected Work"
+          tag="Portfolio"
           tagIcon={<Layers size={14} />}
-          title="Project Case Studies"
-          gradientWord="Case Studies"
-          subtitle="How I built employee administration tools and a mobile learning app, from interface design to data handling."
+          title="Selected Projects"
+          subtitle="A market booking system, an internal HR platform, and a mobile learning app."
         />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {caseStudy.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onOpen={openProject}
-            />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
+          {comingSoon
+            .slice(0, Math.max(tablet, desktop))
+            .map((description, i) => (
+              <ComingSoonCard
+                key={description}
+                description={description}
+                tablet={i < tablet}
+                desktop={i < desktop}
+              />
+            ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
