@@ -49,9 +49,9 @@
   --color-line: #d6d7db;
   --color-ink: #18181a;
   --color-ink-2: #414245;
-  --color-ink-3: #616367;
-  --color-cream: #a06f30;
-  --color-cream-hi: #925b0c;
+  --color-ink-3: #53555a;
+  --color-cream: #794a10;
+  --color-cream-hi: #774703;
   --color-cream-ink: #864f00;
   --color-selection-text: #ffffff;
 
@@ -353,4 +353,25 @@ dialog::backdrop {
 /* Clip decorative glows without expanding the mobile layout viewport. */
 html {
   overflow-x: clip;
+}
+
+[data-theme="light"] .text-amber-500 {
+  color: #804400;
+}
+[data-theme="light"] .text-emerald-400 {
+  color: #006049;
+}
+main,
+dialog {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 40rem) {
+  #command-palette-results {
+    max-height: 45dvh;
+  }
+}
+
+/* Section Dividers */
+#main-content > section + section {
+  border-top: 1px solid var(--color-line);
 }

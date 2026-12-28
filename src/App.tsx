@@ -1,7 +1,9 @@
+import { features } from "@/config/features";
+import { ADRProvider } from "@/context/ADRProvider";
 import { HomePage } from "@/pages/Home/HomePage";
 import { Layout } from "@/Components/layout/Layout";
-import { ThemeProvider } from "@/context/ThemeContext";
-import { ProjectProvider } from "@/context/ProjectContext";
+import { ThemeProvider } from "@/context/ThemeProvider";
+import { ProjectProvider } from "@/context/ProjectProvider";
 import { ProjectOverlay } from "@/features/projects/ProjectOverlay";
 import { ErrorBoundary } from "@/Components/common/ErrorBoundary";
 export function App() {
@@ -9,10 +11,12 @@ export function App() {
     <ErrorBoundary>
       <ThemeProvider>
         <ProjectProvider>
-          <Layout>
-            <HomePage />
-            <ProjectOverlay />
-          </Layout>
+          <ADRProvider>
+            <Layout>
+              <HomePage />
+              {features.projects && <ProjectOverlay />}
+            </Layout>
+          </ADRProvider>
         </ProjectProvider>
       </ThemeProvider>
     </ErrorBoundary>

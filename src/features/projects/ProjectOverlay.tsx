@@ -1,5 +1,5 @@
 import { caseStudy } from "@/data/projects";
-import { useProjects } from "@/context/ProjectContext";
+import { useProjects } from "@/hooks/useProjects";
 import { ProjectDialog } from "./ProjectDialog";
 export function ProjectOverlay() {
   const { selectedId, closeProject } = useProjects();

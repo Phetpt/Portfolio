@@ -22,7 +22,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   return (
     <div
       className={cn(
-        "mb-12",
+        "mb-8 md:mb-12",
         isCentered
           ? "text-center mx-auto flex flex-col items-center"
           : "text-left",

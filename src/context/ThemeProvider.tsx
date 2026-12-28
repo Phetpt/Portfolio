@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import {
   readTheme,
@@ -7,11 +7,7 @@ import {
   systemTheme,
 } from "@/utils/theme";
 import type { Theme } from "@/utils/theme";
-const ThemeContext = createContext<{
-  theme: Theme;
-  toggleTheme: () => void;
-  setTheme: (theme: Theme) => void;
-} | null>(null);
+import { ThemeContext } from "./ThemeContext";
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, updateTheme] = useState(readTheme);
   useEffect(() => {
@@ -43,9 +39,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       {children}
     </ThemeContext.Provider>
   );
-}
-export function useTheme() {
-  const value = useContext(ThemeContext);
-  if (!value) throw new Error("useTheme requires ThemeProvider");
-  return value;
 }

@@ -10,11 +10,22 @@ export function ProjectDialog({
   project: CaseStudy;
   onClose: () => void;
 }) {
-    return (<Modal title={project.title} onClose={onClose} showTitle={false} maxWidth="4xl">
-      
+  return (
+    <Modal
+      title={project.title}
+      onClose={onClose}
+      showTitle={false}
+      maxWidth="4xl"
+    >
       <ErrorBoundary>
-        <Suspense fallback={<p role="status" className="py-8 text-center text-ink-2">Loading case study…</p>}>
-          <ProjectDetail project={project}/>
+        <Suspense
+          fallback={
+            <p role="status" className="py-8 text-center text-ink-2">
+              Loading case study…
+            </p>
+          }
+        >
+          <ProjectDetail project={project} />
         </Suspense>
       </ErrorBoundary>
     </Modal>

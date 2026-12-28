@@ -3,14 +3,13 @@ import type { CandidateProfile } from "@/types/portfolio";
 export const candidateProfile: CandidateProfile = {
   name: "Pongpat Theramongkol",
   title: "Full-Stack Software Engineer",
-  tagline:
-    "Applying engineering principles to the design and development of scalable web applications.",
+  tagline: "I build web applications that make everyday work easier.",
   status: "Available for software engineering opportunities",
   email: "pongpat.thera@gmail.com",
   github: "https://github.com/Phetpt",
   linkedin: "https://www.linkedin.com/in/pongpat-theramongkol/",
   location: "Bangkok, Thailand",
-  bio: "Full-Stack Software Engineer and M.Sc. Software Engineering at Chulalongkorn University, focused on designing and building reliable, maintainable, and well-tested web applications. Experienced in developing modern frontend applications with React and TypeScript, integrating RESTful APIs, and implementing JWT-based authentication and server-state management. Strong foundation in software architecture, testing strategies, and engineering best practices, with a focus on system reliability, code quality, and long-term maintainability.",
+  bio: "I’m pursuing an M.Sc. in Software Engineering at Chulalongkorn University. My projects range from managing employee records to helping learners track their progress.",
   targetRoles: ["Software Engineer", "Full-Stack Engineer"],
   targetCompanies: ["Google", "Microsoft", "IBM"],
   specializations: [
@@ -20,4 +19,9 @@ export const candidateProfile: CandidateProfile = {
     "Application Security & Authentication",
     "Software Quality & System Reliability",
   ],
+};
+
+export const resume = {
+  href: `${import.meta.env.BASE_URL}resume.pdf`,
+  filename: "Pongpat_Theramongkol_Resume.pdf",
 };

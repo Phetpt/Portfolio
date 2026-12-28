@@ -1,76 +1,53 @@
-<<<<<<< HEAD
-# React + TypeScript + Vite
+# Pongpat Theramongkol | Full-Stack Software Engineer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A portfolio of web and mobile projects, with case studies and architecture decision records that explain the choices behind the code.
 
-Currently, two official plugins are available:
+## Explore the work
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **HR management platform** — employee records, role assignments, shared UI components, and request caching at IFCG.
+- **Learning platform** — course discovery, learning progress, and shared API access in React Native.
 
-## React Compiler
+Open a case study and copy its URL to share it. The `project` query parameter restores the selected project on reload. For example, visit [the HR case study](http://localhost:5173/?project=hr-management-platform) when running locally on Vite’s default port.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local development
 
-## Expanding the ESLint configuration
+Use Node.js 24 and npm. From the repository root, run
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the URL printed by Vite. The portfolio runs as a static React application without a backend.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command                | Purpose                                      |
+| ---------------------- | -------------------------------------------- |
+| `npm run lint`         | Check TypeScript and React code with ESLint  |
+| `npm run format:check` | Check formatting without editing files       |
+| `npm run format`       | Format source files and documentation        |
+| `npm run build`        | Run TypeScript checks and build into `dist/` |
+| `npm run preview`      | Serve the production build locally           |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Keyboard controls
 
-```
+Press **Ctrl+K** or **⌘K** to search sections, projects, and decisions, download the résumé, or copy the contact email. Use the arrow keys, Home, and End to move between results. Press Enter to select a result or Escape to close the dialog.
+
+The decision tabs also support arrow keys, Home, and End. The theme follows the device preference until a visitor selects a theme.
+
+## Architecture
+
+React 19, TypeScript, Vite, and Tailwind CSS power the site.
+
+- `src/data/` holds the profile, navigation, skills, experience, projects, metrics, and decisions.
+- `src/features/` contains the portfolio sections, command palette, and lazy-loaded case studies.
+- `src/Components/` contains shared controls and page layout.
+- `src/context/` and `src/hooks/` share project, theme, and decision state across sections.
+- `public/` contains the résumé, favicon, and social preview image.
+
+## Deployment
+
+Publish the contents of `dist/` to a static host. For a subdirectory, pass its path to Vite, for example `npm run build -- --base=/portfolio/`. Set `VITE_SITE_URL` to the public site URL including any subdirectory to generate absolute social image and canonical URLs at build time. Local builds work without this variable.
+
+## Contact
+
+[Email](mailto:pongpat.thera@gmail.com) · [GitHub](https://github.com/Phetpt) · [LinkedIn](https://www.linkedin.com/in/pongpat-theramongkol/)
