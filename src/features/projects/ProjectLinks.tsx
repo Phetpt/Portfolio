@@ -54,6 +54,11 @@ export function ProjectLinks({
             </a>
           ),
       )}
+      {!compact && project.isCurrentSite && (
+        <span className="self-center text-sm text-ink-2">
+          Currently viewing
+        </span>
+      )}
     </div>
   );
 }

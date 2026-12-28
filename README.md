@@ -8,6 +8,7 @@ A portfolio of web and mobile projects with case studies covering implementation
 
 - **HR management platform** — employee records, role assignments, shared UI components, and form validation at IFCG.
 - **Learning platform** — course discovery, learning progress, and shared API access in React Native.
+- **Personal Developer Portfolio** — responsive project pages, keyboard navigation, and theme preferences. [GitHub](https://github.com/Phetpt/Portfolio)
 
 Open a project and copy its URL to share it. Each project has its own page. Older links using `?project=...` redirect to that page. For example, visit [the HR case study](http://localhost:5173/projects/hr-management-platform/) when running locally on Vite’s default port.
 

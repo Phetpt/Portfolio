@@ -83,6 +83,9 @@ export function ProjectCard({ project }: { project: Project }) {
               aria-hidden="true"
             />
           </a>
+          {project.isCurrentSite && (
+            <span className="text-xs text-ink-2">Currently viewing</span>
+          )}
         </div>
       </div>
     </Card>

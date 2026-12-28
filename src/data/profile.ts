@@ -9,7 +9,7 @@ export const candidateProfile: CandidateProfile = {
   github: "https://github.com/Phetpt",
   linkedin: "https://www.linkedin.com/in/pongpat-theramongkol/",
   location: "Bangkok, Thailand",
-  bio: "I use React, React Native, and Node.js to build web and mobile apps. My projects include a market booking system, an HR platform, and a learning app.",
+  bio: "I'm a full-stack software engineer focused on building scalable applications, designing maintainable systems, and creating intuitive user experiences.",
   targetRoles: ["Software Engineer", "Full-Stack Engineer"],
   specializations: [
     "Full-Stack Application Architecture",

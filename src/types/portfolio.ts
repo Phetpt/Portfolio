@@ -22,6 +22,7 @@ export interface Project {
   flow?: { title: string; steps: string[] };
   architecture?: { title: string; detail: string }[];
   screenshots?: { src: string; alt: string; caption: string }[];
+  isCurrentSite?: boolean;
   liveUrl?: string;
   githubUrl?: string;
 }
